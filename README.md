@@ -10,7 +10,7 @@ Geiger counters and sodium iodide meters only tell you about radiation when some
 
 ## How it works
 
-![Block diagram](images/block_diagram.png)
+![Block diagram](block_diagram.png)
 
 * **Edge device:** a NodeMCU microcontroller reads 4 sensors: DHT11 (temperature and humidity), BMP280 (pressure), a gas sensor and a sound sensor.
 * **Local display:** live readings show on a 16x2 LCD.
@@ -18,21 +18,21 @@ Geiger counters and sodium iodide meters only tell you about radiation when some
 * **Cloud:** sensor data goes to the ThingSpeak IoT platform, where it is stored and only authorized users can log in to view it.
 * **Loop:** the firmware repeats the read, check, alert and upload cycle continuously.
 
-![Flowchart](images/flowchart.png)
+![Flowchart](flowchart.png)
 
 ## Firmware
 
-[`firmware/environment/environment.ino`](firmware/environment/environment.ino) is the NodeMCU sketch written in Embedded C in the Arduino IDE. It uses the Adafruit BMP280, DHT and LiquidCrystal libraries and drives the SIM800 module with AT commands.
+[`environment.ino`](environment.ino) is the NodeMCU sketch written in Embedded C in the Arduino IDE. It uses the Adafruit BMP280, DHT and LiquidCrystal libraries and drives the SIM800 module with AT commands.
 
 The sketch here was transcribed from the project presentation. The alert phone number is a placeholder.
 
 ## Prototype and test
 
-![Prototype](images/prototype.png)
+![Prototype](prototype.png)
 
 The working prototype was tested with live readings and triggered alerts for high air pressure and high humidity on the LCD.
 
-![Execution](images/execution.png)
+![Execution](execution.png)
 
 ## Stack
 
